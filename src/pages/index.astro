@@ -5,13 +5,15 @@ const title = "Billu Sir · Exam Hall Pomodoro";
 <html lang="hi">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2e4a3c" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <title>{title}</title>
   <meta name="description" content="Exam hall jaisa Pomodoro timer: Billu Sir, chashme wala billa, invigilator ban ke ghoomta hai, syllabus, report card, ambient sounds ke saath." />
   <link rel="icon" id="fav" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Baloo+2:wght@500;700;800&family=Orbitron:wght@700&display=swap" rel="stylesheet" />
 </head>
 <body>
   <!-- ceiling fan -->
@@ -43,7 +45,41 @@ const title = "Billu Sir · Exam Hall Pomodoro";
         <button data-m="long">Lamba break</button>
       </div>
 
-      <div class="time" id="time" aria-live="polite">25:00</div>
+      <div class="face" id="face" data-style="hand" title="Tap karke timer ka style badlo">
+        <div class="time f-hand" id="time">25:00</div>
+        <svg class="f-clock" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" fill="#fff" stroke="#3b2a1a" stroke-width="6"/>
+          <path id="cWedge" fill="var(--margin)" opacity=".85"/>
+          <g id="cTicks" stroke="#3b2a1a"></g>
+          <g id="cNums" font-family="Baloo 2" font-weight="800" font-size="14" text-anchor="middle" fill="#3b2a1a"></g>
+          <rect x="68" y="124" width="64" height="26" rx="13" fill="#fff" stroke="#3b2a1a" stroke-width="2"/>
+          <text id="cTxt" x="100" y="143" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="18" fill="var(--ink)">25:00</text>
+          <line id="cMin" x1="100" y1="100" x2="100" y2="30" stroke="#3b2a1a" stroke-width="6" stroke-linecap="round"/>
+          <line id="cSec" x1="100" y1="114" x2="100" y2="20" stroke="var(--margin)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="8" fill="#3b2a1a"/><circle cx="100" cy="100" r="3" fill="var(--margin)"/>
+        </svg>
+        <div class="f-flip" aria-hidden="true"><span class="fl"></span><span class="fl"></span><i>:</i><span class="fl"></span><span class="fl"></span></div>
+        <svg class="f-ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="86" fill="none" stroke="#0001" stroke-width="14"/>
+          <circle id="rFg" cx="100" cy="100" r="86" fill="none" stroke="var(--ink)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 100 100)"/>
+          <circle id="rDot" cx="100" cy="14" r="10" fill="var(--accent)" stroke="#3b2a1a" stroke-width="3"/>
+          <text id="rTxt" x="100" y="112" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="46" fill="var(--ink)">25:00</text>
+          <text id="rSub" x="100" y="138" text-anchor="middle" font-family="Baloo 2" font-size="14" opacity=".6">padhai</text>
+        </svg>
+        <svg class="f-sand" viewBox="0 0 200 220" aria-hidden="true">
+          <defs><clipPath id="cpT"><path d="M62 22H138Q138 70 104 100H96Q62 70 62 22Z"/></clipPath><clipPath id="cpB"><path d="M96 100H104Q138 130 138 180H62Q62 130 96 100Z"/></clipPath></defs>
+          <path d="M62 22H138Q138 70 104 100Q138 130 138 180H62Q62 130 96 100Q62 70 62 22Z" fill="#ffffffb0" stroke="#3b2a1a" stroke-width="3"/>
+          <rect id="sTop" x="60" y="100" width="80" height="0" fill="#e8b04a" clip-path="url(#cpT)"/>
+          <rect id="sBot" x="60" y="180" width="80" height="0" fill="#e8b04a" clip-path="url(#cpB)"/>
+          <line id="sStream" x1="100" y1="100" x2="100" y2="180" stroke="#e8b04a" stroke-width="3" stroke-dasharray="4 4"/>
+          <rect x="50" y="12" width="100" height="12" rx="4" fill="#8a5a2b"/><rect x="50" y="178" width="100" height="12" rx="4" fill="#8a5a2b"/>
+          <text id="sTxt" x="100" y="214" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="24" fill="var(--ink)">25:00</text>
+        </svg>
+        <div class="f-led" aria-hidden="true"><span id="ledT">25:00</span><small id="ledS">PADHAI</small></div>
+      </div>
+      <div class="styles" id="styles" aria-label="Timer style">
+        <button data-s="hand" title="Likhawat">✍️</button><button data-s="clock" title="Deewar ghadi (analog)">🕰️</button><button data-s="flip" title="Flip ghadi">🃏</button><button data-s="ring" title="Gol ring">⭕</button><button data-s="sand" title="Ret ghadi">⏳</button><button data-s="led" title="Digital LED">📟</button>
+      </div>
       <div class="track"><span id="bar"></span><i id="pencil">✏️</i></div>
 
       <div class="ctrl">
@@ -75,6 +111,7 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     <div class="bubble" id="bubble">Main Billu Sir. Paper shuru karo!</div>
     <div class="flip" id="flip">
       <svg viewBox="0 0 120 150" width="110" height="138" aria-hidden="true">
+        <ellipse cx="60" cy="143" rx="32" ry="6" fill="#0004"/>
         <path class="tail" d="M88 118 q26 -4 22 -34" stroke="var(--fur2)" stroke-width="9" fill="none" stroke-linecap="round"/>
         <rect class="leg l1" x="44" y="118" width="12" height="22" rx="6" fill="var(--fur2)"/>
         <rect class="leg l2" x="64" y="118" width="12" height="22" rx="6" fill="var(--fur2)"/>
@@ -196,9 +233,9 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     .fanSvg{animation:spin 1.8s linear infinite}
     body.running .fanSvg{animation-duration:.5s}
     @keyframes spin{to{transform:rotate(360deg)}}
-    .dust{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff3 1px,transparent 1.5px);background-size:90px 110px;animation:drift 40s linear infinite;opacity:.5}
-    @keyframes drift{to{background-position:90px 440px}}
-    .hall{position:relative;z-index:1;max-width:1000px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:34px 18px 16px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+    .dust{position:fixed;inset:-110px 0 0;pointer-events:none;background-image:radial-gradient(#fff3 1px,transparent 1.5px);background-size:90px 110px;animation:drift 12s linear infinite;opacity:.5;will-change:transform}
+    @keyframes drift{to{transform:translateY(110px)}}
+    .hall{position:relative;z-index:1;max-width:1000px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:max(34px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:center;gap:14px}
     .desk{display:grid;gap:18px;grid-template-columns:1fr;max-width:560px;width:100%;margin:0 auto}
     @media (min-width:860px){.desk{grid-template-columns:1.35fr 1fr;max-width:none;align-items:stretch}}
     .side{transform:rotate(.8deg)!important;display:flex;flex-direction:column;padding-top:22px}
@@ -228,10 +265,35 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     body.warn .time{color:var(--margin);animation:pulse 1s infinite}
     @keyframes pulse{50%{transform:scale(1.04)}}
     .track{position:relative;height:10px;background:#0001;border-radius:10px;margin:0 8px}
-    .track span{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--ink) 0 8px,#3a5cb0 8px 16px);border-radius:10px;transition:width .3s linear}
+    .track span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .3s linear;background:repeating-linear-gradient(-45deg,var(--ink) 0 8px,#3a5cb0 8px 16px);border-radius:10px;transition:width .3s linear}
     .track i{position:absolute;top:-22px;left:0;font-style:normal;font-size:1.4rem;transform:translateX(-30%) rotate(10deg);transition:left .3s linear}
     body.running .track i{animation:write .35s infinite alternate}
     @keyframes write{to{transform:translateX(-30%) rotate(-6deg) translateY(-2px)}}
+    :root{--fh:clamp(130px,min(40vw,25vh),240px)}
+    button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    .fanSvg{will-change:transform}
+    .face{display:grid;place-items:center;min-height:var(--fh);margin:8px 0 6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .face>*{display:none}
+    .face[data-style=hand] .f-hand,.face[data-style=clock] .f-clock,.face[data-style=ring] .f-ring,.face[data-style=sand] .f-sand{display:block}
+    .face[data-style=flip] .f-flip,.face[data-style=led] .f-led{display:flex}
+    .face .time{margin:0}
+    .f-clock,.f-ring{width:var(--fh);height:var(--fh);filter:drop-shadow(0 6px 0 #0002)}
+    .f-sand{height:var(--fh);width:auto}
+    #sStream{animation:sand .4s linear infinite}@keyframes sand{to{stroke-dashoffset:-8}}
+    .f-flip{gap:6px;align-items:center}
+    .f-flip i{font:800 3rem "Baloo 2";color:var(--text);font-style:normal}
+    .fl{position:relative;font:800 clamp(2.8rem,min(14vw,11vh),5.4rem)/1 "Baloo 2";background:linear-gradient(#433a36 50%,#2b2420 50%);color:#fbfaf3;border-radius:10px;padding:.14em .12em;min-width:.92em;text-align:center;box-shadow:0 5px 0 #0004}
+    .fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#0007}
+    .fl.go{animation:flp .38s cubic-bezier(.3,1.4,.5,1)}
+    @keyframes flp{from{transform:perspective(300px) rotateX(-85deg);filter:brightness(1.7)}}
+    .f-led{position:relative;flex-direction:column;align-items:center;background:#0e140f;border:4px solid #3b2a1a;border-radius:14px;padding:.25em .5em .35em;box-shadow:inset 0 0 22px #000}
+    #ledT{font:700 clamp(2.5rem,min(12vw,10vh),4.6rem)/1 Orbitron,monospace;color:#7dff8a;text-shadow:0 0 8px #3dff5a,0 0 20px #1aff3a77;font-variant-numeric:tabular-nums}
+    #ledS{font:700 .68rem Orbitron,monospace;letter-spacing:4px;color:#7dff8a88;margin-top:4px}
+    body.warn #ledT{color:#ff7272;text-shadow:0 0 10px #ff3030}
+    body.warn #rFg{stroke:var(--margin)}
+    .styles{display:flex;justify-content:center;gap:4px;margin:0 0 12px}
+    .styles button{width:40px;height:34px;border:2px solid transparent;background:#0000000a;border-radius:10px;font-size:1.05rem;cursor:pointer;transition:transform .15s}
+    .styles button.on{border-color:var(--text);background:#fff;transform:translateY(-2px)}
     .ctrl{display:flex;gap:10px;justify-content:center;margin-top:18px}
     .big{font:800 1.15rem "Baloo 2";background:var(--accent);color:#3b2a1a;border:3px solid #3b2a1a;border-radius:14px;padding:8px 26px;cursor:pointer;box-shadow:0 5px 0 #3b2a1a;transition:transform .08s,box-shadow .08s}
     .big:active{transform:translateY(4px);box-shadow:0 1px 0 #3b2a1a}
@@ -285,7 +347,7 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     .toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-160%);background:var(--paper);color:var(--text);border:3px solid #3b2a1a;border-radius:14px;padding:8px 18px;font-weight:700;z-index:40;transition:transform .45s cubic-bezier(.3,1.5,.5,1);box-shadow:0 8px 20px #0005}
     .toast.show{transform:translate(-50%,0)}
     .flip{transition:transform .3s}.flip.left{transform:scaleX(-1)}
-    .sir svg{display:block;filter:drop-shadow(0 8px 6px #0005);overflow:visible}
+    .sir svg{display:block;overflow:visible}
     .bubble{position:absolute;bottom:100%;left:50%;transform:translateX(-50%) scale(.6);opacity:0;transition:.25s;white-space:nowrap;background:#fff;color:var(--text);font:600 .95rem "Baloo 2";padding:6px 12px;border-radius:14px;border:2.5px solid #3b2a1a}
     .bubble::after{content:"";position:absolute;left:50%;top:100%;border:8px solid transparent;border-top-color:#3b2a1a;transform:translateX(-50%)}
     .bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
@@ -352,6 +414,10 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     .hist em{font-style:normal;opacity:.7;white-space:nowrap}
     .remark{font-family:Kalam,cursive;font-size:1.1rem;color:var(--margin);margin:12px 0 0}
     @media (max-width:859px){.syllabus ul{max-height:18vh}}
+    @media (min-width:600px) and (max-width:859px){.desk{max-width:640px}}
+    @media (max-width:600px){dialog::backdrop,.win{backdrop-filter:none}.sheet{transform:none!important}}
+    @media (max-width:380px){.tabs button{font-size:.82rem;padding:2px 9px}.styles button{width:34px}.tools button{padding:3px 9px;font-size:.85rem}}
+    @media (max-height:520px) and (orientation:landscape){.desk{grid-template-columns:1.3fr 1fr;max-width:none}.fan{display:none}:root{--fh:clamp(110px,40vh,180px)}.board h1{font-size:1.2rem}.hall{padding-top:10px}}
     @media (max-height:760px){.keys{display:none}.board .chalk{display:none}.hall{padding-top:28px;gap:10px}.ctrl{margin-top:12px}.big{padding:6px 22px}}
     @media (max-width:520px){.sheet{padding-left:52px}.sir svg{width:84px;height:105px}.statgrid{grid-template-columns:1fr 1fr}}
     @media (prefers-reduced-motion:reduce){*{animation:none!important}.sir{transition-duration:.01s}}
@@ -363,7 +429,7 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     const pick = (a: string[]) => a[Math.floor(Math.random() * a.length)];
     const LS = { get: (k: string, d: any) => { try { return JSON.parse(localStorage.getItem(k)!) ?? d; } catch { return d; } }, set: (k: string, v: any) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
-    const cfg = Object.assign({ focus: 25, short: 5, long: 15, goal: 4, char: "cat", theme: "chalk", chat: 0.6, auto: false, notif: false }, LS.get("billu-cfg", {}));
+    const cfg = Object.assign({ focus: 25, short: 5, long: 15, goal: 4, char: "cat", theme: "chalk", face: "hand", chat: 0.6, auto: false, notif: false }, LS.get("billu-cfg", {}));
     let log: Record<string, number> = LS.get("billu-log", {});      // date -> focus minutes
     let papers: Record<string, number> = LS.get("billu-papers", {}); // date -> count
     let tasks: { t: string; d: boolean }[] = LS.get("billu-tasks", []);
@@ -398,22 +464,23 @@ const title = "Billu Sir · Exam Hall Pomodoro";
       const s = $("subject").value.trim();
       $("chalk").textContent = running && mode === "focus" ? `Pariksha chal rahi hai${s ? ": " + s : ""} 🤫` : mode !== "focus" ? `Break time ☕ ${nm()} aaram pe` : `Invigilator: ${nm()} ${ch().e}`;
     }
+    let rKey = "", dotKey = "";
     function render() {
+      drawFace(remain());
+      const key = `${left}|${running}|${mode}`; if (key === rKey) return; rKey = key;
       const pct = 100 - (left / dur(mode)) * 100;
-      $("time").textContent = fmt(left);
-      $("bar").style.width = pct + "%"; $("pencil").style.left = pct + "%";
+      $("bar").style.transform = `scaleX(${pct / 100})`; $("pencil").style.left = pct + "%";
       $("go").textContent = running ? "Ruko" : left < dur(mode) ? "Aage likho" : mode === "focus" ? "Paper shuru karo" : "Break shuru karo";
       document.title = running ? `${fmt(left)} · ${mode === "focus" ? "Padhai" : "Break"}` : "Billu Sir · Exam Hall Pomodoro";
-      document.body.dataset.m = mode; document.body.classList.toggle("running", running);
-      document.body.classList.toggle("warn", running && mode === "focus" && left <= 60);
-      const n = papers[today()] || 0;
-      $("dots").innerHTML = Array.from({ length: Math.max(cfg.goal, n) }, (_, i) => `<b class="${i < n ? "ok" : ""}">${i < n ? "⭐" : i + 1}</b>`).join("");
-      document.querySelectorAll(".tabs button").forEach((b: any) => { b.classList.toggle("on", b.dataset.m === mode); b.textContent = { focus: "Padhai", short: "Chhota break", long: "Lamba break" }[b.dataset.m as string] + " " + (cfg as any)[b.dataset.m]; });
+      const bd = document.body; bd.dataset.m = mode; bd.classList.toggle("running", running); bd.classList.toggle("warn", running && mode === "focus" && left <= 60);
+      const n = papers[today()] || 0, dk = `${n}|${cfg.goal}`;
+      if (dk !== dotKey) { dotKey = dk; $("dots").innerHTML = Array.from({ length: Math.max(cfg.goal, n) }, (_, i) => `<b class="${i < n ? "ok" : ""}">${i < n ? "⭐" : i + 1}</b>`).join(""); }
       chalk(); favicon();
     }
-    function setMode(m: string) { sessDis = 0; mode = m; running = false; clearInterval(tick); left = dur(m); warned = {}; $("stamp").classList.remove("hit"); render(); sirMood(); }
+    function labelTabs() { document.querySelectorAll(".tabs button").forEach((b: any) => { b.textContent = ({ focus: "Padhai", short: "Chhota break", long: "Lamba break" } as any)[b.dataset.m] + " " + (cfg as any)[b.dataset.m]; b.classList.toggle("on", b.dataset.m === mode); }); }
+    function setMode(m: string) { sessDis = 0; rKey = ""; mode = m; running = false; clearInterval(tick); left = dur(m); warned = {}; $("stamp").classList.remove("hit"); labelTabs(); render(); sirMood(); }
     function start() {
-      idleSleep = false; running = true; endAt = Date.now() + left * 1000; ensureAudio();
+      idleSleep = false; running = true; endAt = Date.now() + left * 1000; ensureAudio(); cancelAnimationFrame(rafId); rafId = requestAnimationFrame(loop);
       tick = setInterval(() => {
         left = Math.max(0, Math.round((endAt - Date.now()) / 1000)); render();
         if (mode === "focus") examWarnings();
@@ -514,7 +581,7 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     $("dSet").addEventListener("close", () => {
       const n = (id: string, lo: number, hi: number, d: number) => Math.min(hi, Math.max(lo, +$(id).value || d));
       Object.assign(cfg, { focus: n("sFocus", 1, 120, 25), short: n("sShort", 1, 30, 5), long: n("sLong", 1, 60, 15), goal: n("sGoal", 1, 16, 4), auto: $("sAuto").checked, notif: $("sNotif").checked });
-      LS.set("billu-cfg", cfg); if (!running) setMode(mode); else render(); say("Niyam badal diye gaye 📋");
+      LS.set("billu-cfg", cfg); labelTabs(); rKey = ""; dotKey = ""; lastDial = 0; if (!running) setMode(mode); else render(); say("Niyam badal diye gaye 📋");
     });
 
     // ---------- report card ----------
@@ -571,12 +638,17 @@ const title = "Billu Sir · Exam Hall Pomodoro";
 
     const pupils = sir.querySelectorAll(".pupil");
     let last = { x: 0, y: 0 }, jitter = 0, scolded = 0;
+    let eyeRaf = 0;
+    addEventListener("resize", () => { pos = { x: Math.max(8, Math.min(pos.x, innerWidth - 120)), y: Math.max(70, Math.min(pos.y, innerHeight - 150)) }; sir.style.transform = `translate(${pos.x}px,${pos.y}px)`; });
     addEventListener("keydown", () => wake());
     addEventListener("pointermove", (e) => {
       if (Date.now() - lastAct > 1000) wake();
-      const r = sir.getBoundingClientRect(); let dx = e.clientX - (r.left + r.width / 2); const dy = e.clientY - (r.top + r.height * .35);
-      const d = Math.hypot(dx, dy) || 1; if (flip.classList.contains("left")) dx = -dx;
-      pupils.forEach((p: any) => (p.style.transform = `translate(${(dx / d) * 3.5}px,${(dy / d) * 3.5}px)`));
+      const mx = e.clientX, my = e.clientY;
+      if (!eyeRaf) eyeRaf = requestAnimationFrame(() => {
+        eyeRaf = 0; let dx = mx - (pos.x + 55); const dy = my - (pos.y + 50), d = Math.hypot(dx, dy) || 1;
+        if (flip.classList.contains("left")) dx = -dx;
+        pupils.forEach((p: any) => (p.style.transform = `translate(${(dx / d) * 3.5}px,${(dy / d) * 3.5}px)`));
+      });
       jitter = Math.max(0, jitter * 0.97 + Math.hypot(e.clientX - last.x, e.clientY - last.y) - 4); last = { x: e.clientX, y: e.clientY };
       const now = performance.now();
       if (running && mode === "focus" && jitter > 900 && now - scolded > 15000) { scolded = now; jitter = 0; mood("angry", 1200); say("Shant baitho! Mouse mat ghumao 😾", 3000); }
@@ -654,6 +726,54 @@ const title = "Billu Sir · Exam Hall Pomodoro";
       x.font = "30px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(ch().e, 32, 35);
       $("fav").href = c.toDataURL();
     }
+    // ---------- timer faces ----------
+    const FACES = ["hand", "clock", "flip", "ring", "sand", "led"];
+    const ML: any = { focus: "PADHAI", short: "CHHOTA BREAK", long: "LAMBA BREAK" };
+    const remain = () => (running ? Math.max(0, (endAt - Date.now()) / 1000) : left);
+    const el: any = {}; ["time", "cWedge", "cMin", "cSec", "cTxt", "cTicks", "cNums", "rFg", "rDot", "rTxt", "rSub", "sTop", "sBot", "sStream", "sTxt", "ledT", "ledS"].forEach((k) => (el[k] = $(k)));
+    const fls = [...document.querySelectorAll(".fl")] as HTMLElement[];
+    let fc: any = {}, lastDial = 0, rafId = 0;
+    const setT = (k: string, v: string) => { if (fc[k] !== v) { fc[k] = v; el[k].textContent = v; } };
+    const P = (a: number, r: number) => [100 + r * Math.sin(a), 100 - r * Math.cos(a)].map((v) => v.toFixed(1));
+    function buildDial(max: number) {
+      lastDial = max; let t = "", n = "";
+      for (let i = 0; i < 60; i++) {
+        const a = (i * Math.PI) / 30, [x1, y1] = P(a, 90), [x2, y2] = P(a, i % 5 ? 84 : 78);
+        t += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${i % 5 ? 1.5 : 3.5}"/>`;
+        if (i % 5 === 0) { const [x, y] = P(a, 65); n += `<text x="${x}" y="${+y + 5}">${Math.round((i * max) / 3600)}</text>`; }
+      }
+      el.cTicks.innerHTML = t; el.cNums.innerHTML = n;
+    }
+    function drawFace(x: number) {
+      const st = cfg.face, tot = dur(mode), f = Math.min(1, Math.max(0, x / tot)), txt = fmt(Math.ceil(x - 1e-3));
+      if (st === "hand") setT("time", txt);
+      else if (st === "led") { setT("ledT", txt); setT("ledS", ML[mode]); }
+      else if (st === "flip") { const d = txt.replace(":", ""); fls.forEach((n, i) => { if (n.textContent !== d[i]) { n.textContent = d[i]; n.classList.remove("go"); void n.offsetWidth; n.classList.add("go"); } }); }
+      else if (st === "clock") {
+        const max = Math.max(3600, Math.ceil(tot / 3600) * 3600); if (max !== lastDial) buildDial(max);
+        const a = (x / max) * 360, [ex, ey] = P((a * Math.PI) / 180, 88);
+        el.cWedge.setAttribute("d", a >= 359.9 ? "M100 12a88 88 0 1 1 0 176a88 88 0 1 1 0-176z" : a <= 0 ? "M0 0" : `M100 100L100 12A88 88 0 ${a > 180 ? 1 : 0} 1 ${ex} ${ey}Z`);
+        el.cMin.setAttribute("transform", `rotate(${a.toFixed(2)} 100 100)`); el.cSec.setAttribute("transform", `rotate(${((x % 60) * 6).toFixed(1)} 100 100)`); setT("cTxt", txt);
+      } else if (st === "ring") {
+        el.rFg.style.strokeDashoffset = (100 - f * 100).toFixed(2); const [dx, dy] = P(f * 2 * Math.PI, 86);
+        el.rDot.setAttribute("cx", dx); el.rDot.setAttribute("cy", dy); setT("rTxt", txt); setT("rSub", ML[mode].toLowerCase());
+      } else if (st === "sand") {
+        const h1 = f * 78, h2 = (1 - f) * 78;
+        el.sTop.setAttribute("y", (100 - h1).toFixed(1)); el.sTop.setAttribute("height", h1.toFixed(1));
+        el.sBot.setAttribute("y", (180 - h2).toFixed(1)); el.sBot.setAttribute("height", h2.toFixed(1));
+        el.sStream.style.opacity = running && f > 0 ? "1" : "0"; setT("sTxt", txt);
+      }
+    }
+    function loop() { drawFace(remain()); rafId = running && !document.hidden ? requestAnimationFrame(loop) : 0; }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && running && !rafId) rafId = requestAnimationFrame(loop); });
+    function setFace(fs: string) {
+      cfg.face = FACES.includes(fs) ? fs : "hand"; LS.set("billu-cfg", cfg); $("face").dataset.style = cfg.face; fc = {};
+      document.querySelectorAll("#styles button").forEach((b: any) => b.classList.toggle("on", b.dataset.s === cfg.face));
+      fls.forEach((n) => (n.textContent = "")); drawFace(remain());
+    }
+    $("styles").addEventListener("click", (e: any) => { const b = e.target.closest("button"); if (b) setFace(b.dataset.s); });
+    $("face").addEventListener("click", () => setFace(FACES[(FACES.indexOf(cfg.face) + 1) % FACES.length]));
+
     // ---------- completion popup + fireworks ----------
     let winNext = "short", fwRun = 0, winAuto: any;
     function showWin(focus: boolean, next: string, goalHit: boolean) {
@@ -721,7 +841,8 @@ const title = "Billu Sir · Exam Hall Pomodoro";
 
     const f2 = document.querySelector(".fan")!.cloneNode(true) as HTMLElement; f2.classList.replace("f1", "f2"); document.body.prepend(f2);
 
-    applyCat(); drawTasks(); render();
+    applyCat(); drawTasks(); labelTabs(); setFace(cfg.face); render();
+    if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
     setTimeout(() => say(hr() >= 22 || hr() < 4 ? `Itni raat ko padhai? Kamaal! 🌙` : hr() < 11 ? `Suprabhat! ☀️ Main ${nm()}, paper shuru karein?` : `Namaste! Main ${nm()}. Paper shuru karo!`, 4000), 700);
   </script>
 </body>

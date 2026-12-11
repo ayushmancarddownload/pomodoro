@@ -1,0 +1,3 @@
+{ "name": "Billu Sir · Exam Hall Pomodoro", "short_name": "Billu Sir", "start_url": "/", "display": "standalone",
+  "background_color": "#1f3529", "theme_color": "#2e4a3c",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }
