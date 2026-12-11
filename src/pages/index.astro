@@ -17,7 +17,7 @@ const title = "Billu Sir · Exam Hall Pomodoro";
   <!-- ceiling fan -->
   <div class="fan" aria-hidden="true">
     <div class="rod"></div>
-    <svg id="fan" viewBox="-60 -60 120 120" width="150" height="150"><g fill="#c9d3c4" stroke="#5f6f62" stroke-width="2"><ellipse rx="52" ry="9" cx="0" cy="0" transform="translate(28 0)"/><ellipse rx="52" ry="9" transform="rotate(120) translate(28 0)"/><ellipse rx="52" ry="9" transform="rotate(240) translate(28 0)"/></g><circle r="11" fill="#8a9a8b" stroke="#5f6f62" stroke-width="2"/></svg>
+    <svg id="fan" viewBox="-60 -60 120 120" width="110" height="110"><g fill="#c9d3c4" stroke="#5f6f62" stroke-width="2"><ellipse rx="52" ry="9" cx="0" cy="0" transform="translate(28 0)"/><ellipse rx="52" ry="9" transform="rotate(120) translate(28 0)"/><ellipse rx="52" ry="9" transform="rotate(240) translate(28 0)"/></g><circle r="11" fill="#8a9a8b" stroke="#5f6f62" stroke-width="2"/></svg>
   </div>
   <div class="dust" aria-hidden="true"></div>
 
@@ -33,6 +33,7 @@ const title = "Billu Sir · Exam Hall Pomodoro";
       </nav>
     </header>
 
+    <div class="desk">
     <section class="sheet" id="sheet">
       <span class="clip" aria-hidden="true"></span>
       <div class="field"><label for="subject">Vishay</label><input id="subject" maxlength="40" placeholder="Aaj kya padh rahe ho?" /></div>
@@ -52,19 +53,22 @@ const title = "Billu Sir · Exam Hall Pomodoro";
         <button id="skip" class="ghost" aria-label="Skip">⏭</button>
       </div>
       <p class="keys">Space: shuru/ruko · R: reset · F: fullscreen</p>
+      <div class="stamp" id="stamp">PASS</div>
+    </section>
 
+    <aside class="sheet side">
       <div class="goal">
         <span>Aaj ka lakshya</span>
         <div class="dots" id="dots"></div>
       </div>
 
-      <div class="syllabus">
-        <h2>Aaj ka syllabus</h2>
+      <details class="syllabus" id="syl" open>
+        <summary>Aaj ka syllabus <small id="sylCount"></small></summary>
         <ul id="tasks"></ul>
         <form id="taskForm"><input id="taskIn" maxlength="60" placeholder="+ Naya sawaal jodo, Enter dabao" /></form>
-      </div>
-      <div class="stamp" id="stamp">PASS</div>
-    </section>
+      </details>
+    </aside>
+    </div>
   </main>
 
   <!-- Billu Sir -->
@@ -157,21 +161,26 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     *{box-sizing:border-box}
     html,body{margin:0}
     body{min-height:100vh;background:radial-gradient(ellipse at 50% -10%,var(--board),var(--board-2) 75%);color:var(--text);font-family:"Baloo 2",system-ui,sans-serif;overflow-x:hidden;transition:background .8s}
-    .fan{position:fixed;top:-18px;left:50%;transform:translateX(-50%);opacity:.55;pointer-events:none;z-index:0}
-    .fan .rod{width:6px;height:30px;background:#5f6f62;margin:0 auto -78px}
+    .fan{position:fixed;top:-26px;left:50%;transform:translateX(-50%);opacity:.55;pointer-events:none;z-index:0}
+    .fan .rod{width:5px;height:22px;background:#5f6f62;margin:0 auto -58px}
     #fan{animation:spin 1.8s linear infinite}
     body.running #fan{animation-duration:.5s}
     @keyframes spin{to{transform:rotate(360deg)}}
     .dust{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff3 1px,transparent 1.5px);background-size:90px 110px;animation:drift 40s linear infinite;opacity:.5}
     @keyframes drift{to{background-position:90px 440px}}
-    .hall{position:relative;z-index:1;max-width:580px;margin:0 auto;padding:70px 18px 170px}
-    .board{text-align:center;color:var(--chalk);margin-bottom:22px}
-    .board h1{font-family:Kalam,cursive;font-size:clamp(1.9rem,6vw,2.7rem);margin:0;text-shadow:0 0 2px #fff6}
+    .hall{position:relative;z-index:1;max-width:1000px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:34px 18px 16px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+    .desk{display:grid;gap:18px;grid-template-columns:1fr;max-width:560px;width:100%;margin:0 auto}
+    @media (min-width:860px){.desk{grid-template-columns:1.35fr 1fr;max-width:none;align-items:stretch}}
+    .side{transform:rotate(.8deg)!important;display:flex;flex-direction:column;padding-top:22px}
+    .side .goal{margin-top:0}
+    .side::before{display:none}
+    .board{text-align:center;color:var(--chalk)}
+    .board h1{font-family:Kalam,cursive;font-size:clamp(1.5rem,min(6vw,5vh),2.4rem);margin:0;text-shadow:0 0 2px #fff6}
     .chalk{font-family:Kalam,cursive;opacity:.85;margin:.1rem 0 .7rem;min-height:1.5em}
     .tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
     .tools button{font:600 .95rem "Baloo 2";color:var(--chalk);background:#ffffff14;border:1.5px dashed #ffffff55;border-radius:10px;padding:4px 12px;cursor:pointer}
     .tools button:hover{background:#ffffff26}
-    .sheet{position:relative;background:var(--paper);border-radius:4px;padding:30px 22px 24px 60px;
+    .sheet{position:relative;background:var(--paper);border-radius:4px;padding:24px 20px 18px 60px;
       background-image:linear-gradient(90deg,transparent 44px,var(--margin) 44px,var(--margin) 46px,transparent 46px),repeating-linear-gradient(var(--paper) 0 31px,var(--rule) 31px 32px);
       box-shadow:0 22px 50px #0007,0 2px 0 #fff inset;transform:rotate(-.6deg);animation:land .7s cubic-bezier(.2,1.3,.4,1)}
     @keyframes land{from{transform:translateY(-40px) rotate(-6deg);opacity:0}}
@@ -182,10 +191,10 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     input{font:inherit;color:var(--ink)}
     .field input,.syllabus input{flex:1;border:0;background:transparent;font-family:Kalam,cursive;font-size:1.1rem;border-bottom:2px dashed #0002;padding:2px 4px;min-width:0;width:100%}
     .field input:focus,.syllabus input:focus{outline:none;border-bottom-color:var(--ink)}
-    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
     .tabs button{font:600 .95rem "Baloo 2";border:2px solid var(--text);background:transparent;color:var(--text);border-radius:999px;padding:3px 12px;cursor:pointer}
     .tabs button.on{background:var(--text);color:var(--paper)}
-    .time{font-family:Kalam,cursive;font-weight:700;color:var(--ink);font-size:clamp(4.5rem,21vw,8rem);line-height:1.05;text-align:center;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+    .time{font-family:Kalam,cursive;font-weight:700;color:var(--ink);font-size:clamp(3.4rem,min(20vw,15vh),7.5rem);line-height:1.05;text-align:center;margin:8px 0 4px;font-variant-numeric:tabular-nums}
     body.warn .time{color:var(--margin);animation:pulse 1s infinite}
     @keyframes pulse{50%{transform:scale(1.04)}}
     .track{position:relative;height:10px;background:#0001;border-radius:10px;margin:0 8px}
@@ -193,20 +202,24 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     .track i{position:absolute;top:-22px;left:0;font-style:normal;font-size:1.4rem;transform:translateX(-30%) rotate(10deg);transition:left .3s linear}
     body.running .track i{animation:write .35s infinite alternate}
     @keyframes write{to{transform:translateX(-30%) rotate(-6deg) translateY(-2px)}}
-    .ctrl{display:flex;gap:10px;justify-content:center;margin-top:22px}
+    .ctrl{display:flex;gap:10px;justify-content:center;margin-top:18px}
     .big{font:800 1.15rem "Baloo 2";background:var(--accent);color:#3b2a1a;border:3px solid #3b2a1a;border-radius:14px;padding:8px 26px;cursor:pointer;box-shadow:0 5px 0 #3b2a1a;transition:transform .08s,box-shadow .08s}
     .big:active{transform:translateY(4px);box-shadow:0 1px 0 #3b2a1a}
     .big.sm{font-size:1rem;padding:6px 20px}
     .ghost{font-size:1.3rem;width:50px;border:3px solid #3b2a1a;border-radius:14px;background:transparent;color:#3b2a1a;cursor:pointer}
     .keys{text-align:center;font-size:.8rem;opacity:.5;margin:.6rem 0 0}
     button:focus-visible,input:focus-visible{outline:3px solid var(--margin);outline-offset:2px}
-    .goal{display:flex;align-items:center;gap:10px;margin-top:22px;font-family:Kalam,cursive;font-weight:700;flex-wrap:wrap}
+    .goal{display:flex;align-items:center;gap:10px;font-family:Kalam,cursive;font-weight:700;flex-wrap:wrap}
     .dots{display:flex;gap:6px;flex-wrap:wrap}
     .dots b{width:22px;height:22px;border-radius:50%;border:2px dashed #0004;display:grid;place-items:center;font-size:.8rem}
     .dots b.ok{border:0;background:#ffd34d;box-shadow:0 2px 0 #c99a12;animation:pop .4s}
     @keyframes pop{from{transform:scale(0)}}
-    .syllabus h2{font-family:Kalam,cursive;font-size:1.2rem;margin:22px 0 4px}
-    .syllabus ul{list-style:none;padding:0;margin:0}
+    .syllabus{margin-top:14px;display:flex;flex-direction:column;min-height:0}
+    .syllabus summary{font-family:Kalam,cursive;font-weight:700;font-size:1.15rem;cursor:pointer;list-style:none}
+    .syllabus summary::before{content:"▸ ";display:inline-block;transition:transform .2s}
+    .syllabus[open] summary::before{transform:rotate(90deg)}
+    .syllabus small{font-size:.85rem;opacity:.6}
+    .syllabus ul{list-style:none;padding:0;margin:4px 0 0;max-height:min(34vh,260px);overflow:auto}
     .syllabus li{display:flex;gap:8px;align-items:center;font-family:Kalam,cursive;font-size:1.08rem;min-height:32px}
     .syllabus li input{accent-color:var(--ink);width:18px;height:18px;flex:none}
     .syllabus li.done span{text-decoration:line-through 2px var(--margin);opacity:.55}
@@ -272,6 +285,8 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     .bars i{display:block;width:100%;background:var(--accent);border:2px solid #3b2a1a;border-bottom:0;border-radius:6px 6px 0 0;min-height:2px;transition:height .6s}
     .bars em{font-style:normal;font-weight:700}
     .remark{font-family:Kalam,cursive;font-size:1.1rem;color:var(--margin);margin:12px 0 0}
+    @media (max-width:859px){.syllabus ul{max-height:18vh}}
+    @media (max-height:760px){.keys{display:none}.board .chalk{display:none}.hall{padding-top:28px;gap:10px}.ctrl{margin-top:12px}.big{padding:6px 22px}}
     @media (max-width:520px){.sheet{padding-left:52px}.sir svg{width:84px;height:105px}.statgrid{grid-template-columns:1fr 1fr}}
     @media (prefers-reduced-motion:reduce){*{animation:none!important}.sir{transition-duration:.01s}}
   </style>
@@ -371,7 +386,9 @@ const title = "Billu Sir · Exam Hall Pomodoro";
       $("tasks").innerHTML = tasks.map((x, i) => `<li class="${x.d ? "done" : ""}"><input type="checkbox" data-i="${i}" ${x.d ? "checked" : ""} aria-label="Ho gaya"/><span></span><button data-del="${i}" aria-label="Hatao">✕</button></li>`).join("");
       $("tasks").querySelectorAll("span").forEach((s: any, i: number) => (s.textContent = tasks[i].t));
       LS.set("billu-tasks", tasks);
+      $("sylCount").textContent = tasks.length ? `(${tasks.filter((x) => x.d).length}/${tasks.length})` : "";
     }
+    if (innerWidth < 860) $("syl").open = false;
     $("taskForm").addEventListener("submit", (e: Event) => { e.preventDefault(); const v = $("taskIn").value.trim(); if (!v) return; tasks.push({ t: v, d: false }); $("taskIn").value = ""; drawTasks(); say("Syllabus me jod diya ✍️"); });
     $("tasks").addEventListener("click", (e: any) => {
       const i = e.target.dataset.i, del = e.target.dataset.del;
