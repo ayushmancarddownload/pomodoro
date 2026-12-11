@@ -160,6 +160,20 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     </form>
   </dialog>
 
+  <div class="win" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <canvas id="fw"></canvas>
+    <div class="winCard">
+      <div class="winEmoji" id="winEmo">🐱</div>
+      <h2 id="winTitle">Paper poora hua! 🎉</h2>
+      <p id="winMsg"></p>
+      <div class="winStats" id="winStats">
+        <div><b id="wMin">25</b><span>minute padhai</span></div>
+        <div><b id="wToday">1</b><span>aaj ke paper</span></div>
+        <div><b id="wGrade">A+</b><span>is paper ka grade</span></div>
+      </div>
+      <div class="ctrl"><button class="big" id="winGo">Break shuru karo ☕</button><button class="ghost wide" id="winClose">Baad me</button></div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status"></div>
 
   <style is:global>
@@ -254,6 +268,20 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     body[data-char=cat] .ear.cat,body[data-char=bear] .ear.bear,body[data-char=panda] .ear.bear,body[data-char=bunny] .ear.bunny,body[data-char=dog] .ear.dog,body[data-char=panda] .patch,body[data-char=dog] .tongue{display:inline}
     body:not([data-char=cat]):not([data-char=dog]) .tail,body:not([data-char=cat]) .stripe,body[data-char=bear] .whisk,body[data-char=panda] .whisk,body[data-char=dog] .whisk{display:none}
     .dizzy svg{animation:spin .5s 4 linear}.dizzy .dizzytxt{display:inline}
+    .win{position:fixed;inset:0;z-index:35;display:grid;place-items:center;padding:16px;background:#0b1410cc;backdrop-filter:blur(3px);opacity:0;transition:opacity .3s}
+    .win.on{opacity:1}
+    .win[hidden]{display:none}
+    #fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .winCard{position:relative;background:var(--paper);border:4px solid #3b2a1a;border-radius:20px;padding:20px 24px;text-align:center;max-width:420px;width:100%;box-shadow:0 24px 60px #000a;transform:scale(.5) rotate(-6deg);transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+    .win.on .winCard{transform:none}
+    .winEmoji{font-size:4rem;line-height:1;animation:jump .4s 6 alternate}
+    .winCard h2{font-family:Kalam,cursive;color:var(--margin);font-size:2rem;margin:6px 0 2px}
+    .winCard p{margin:0 0 12px;font-size:1.05rem}
+    .winStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .winStats div{background:#fff;border:2px solid #0001;border-radius:12px;padding:6px 4px}
+    .winStats b{display:block;font-size:1.6rem;color:var(--ink);line-height:1.1}
+    .winStats span{font-size:.72rem;opacity:.7}
+    .ghost.wide{width:auto;padding:0 14px;font:700 1rem "Baloo 2"}
     .toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-160%);background:var(--paper);color:var(--text);border:3px solid #3b2a1a;border-radius:14px;padding:8px 18px;font-weight:700;z-index:40;transition:transform .45s cubic-bezier(.3,1.5,.5,1);box-shadow:0 8px 20px #0005}
     .toast.show{transform:translate(-50%,0)}
     .flip{transition:transform .3s}.flip.left{transform:scaleX(-1)}
@@ -412,10 +440,10 @@ const title = "Billu Sir · Exam Hall Pomodoro";
         const goalHit = papers[d] === cfg.goal;
         say(goalHit ? "Aaj ka lakshya poora! Topper! 🏆" : "PASS! Shabash beta 🎉", 4500);
         mood("happy", 1800); notify(goalHit ? "Lakshya poora! 🏆" : "Paper khatam! PASS ⭐", "Ab thoda break lo.");
-        setTimeout(() => { setMode(papers[d] % 4 === 0 ? "long" : "short"); if (cfg.auto) start(); }, 2800);
+        showWin(true, papers[d] % 4 === 0 ? "long" : "short", goalHit);
       } else {
         say("Break khatam! Wapas paper pe 📝", 4000); notify("Break khatam 🔔", `${nm()} bula rahe hain!`);
-        setMode("focus"); if (cfg.auto) start();
+        showWin(false, "focus", false);
       }
       render();
     }
@@ -424,7 +452,7 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     $("skip").addEventListener("click", () => { setMode(mode === "focus" ? "short" : "focus"); say("Agle pe chalte hain ⏭"); });
     document.querySelectorAll(".tabs button").forEach((b: any) => b.addEventListener("click", () => setMode(b.dataset.m)));
     addEventListener("keydown", (e) => {
-      if ((e.target as HTMLElement).tagName === "INPUT" || document.querySelector("dialog[open]")) return;
+      if ((e.target as HTMLElement).tagName === "INPUT" || document.querySelector("dialog[open]") || !$("win").hidden) return;
       if (e.code === "Space") { e.preventDefault(); running ? pause() : start(); }
       if (e.key === "r" || e.key === "R") $("reset").click();
       if (e.key === "f" || e.key === "F") $("bFull").click();
@@ -626,6 +654,71 @@ const title = "Billu Sir · Exam Hall Pomodoro";
       x.font = "30px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(ch().e, 32, 35);
       $("fav").href = c.toDataURL();
     }
+    // ---------- completion popup + fireworks ----------
+    let winNext = "short", fwRun = 0, winAuto: any;
+    function showWin(focus: boolean, next: string, goalHit: boolean) {
+      winNext = next; const w = $("win"); w.hidden = false; requestAnimationFrame(() => w.classList.add("on"));
+      $("winEmo").textContent = ch().e; $("winStats").hidden = !focus;
+      if (focus) {
+        const subj = $("subject").value.trim();
+        $("winTitle").textContent = goalHit ? "Lakshya poora! 🏆" : "Paper poora hua! 🎉";
+        $("winMsg").textContent = goalHit ? `Aaj ke saare paper ho gaye. ${nm()}: "Tum topper ho!"` : `${subj ? `"${subj}" ka` : "Ye"} paper shandaar raha. ${nm()}: "${pick(["Shabash beta!", "Poore number!", "Aise hi chalte raho!", "Main khush hua!"])}"`;
+        $("wMin").textContent = cfg.focus; $("wToday").textContent = `${papers[today()] || 0}/${cfg.goal}`;
+        $("wGrade").textContent = ["A+", "A", "B"][sessDis] || "C";
+        $("winGo").textContent = next === "long" ? "Lamba break shuru karo 🛋️" : "Break shuru karo ☕";
+        fireworks(goalHit ? 8000 : 5000);
+      } else {
+        $("winTitle").textContent = "Break khatam! 🔔";
+        $("winMsg").textContent = `${nm()} bula rahe hain. Agla paper shuru karein?`;
+        $("winGo").textContent = "Agla paper shuru karo ✍️";
+        fireworks(1800);
+      }
+      $("winGo").focus();
+      clearTimeout(winAuto); if (cfg.auto) winAuto = setTimeout(() => !w.hidden && $("winGo").click(), 6000);
+    }
+    function closeWin(go: boolean) {
+      clearTimeout(winAuto); fwRun++; const w = $("win"); w.classList.remove("on");
+      setTimeout(() => { w.hidden = true; const c = $("fw"); c.getContext("2d").clearRect(0, 0, c.width, c.height); }, 300);
+      setMode(winNext); if (go) start();
+    }
+    $("winGo").addEventListener("click", () => closeWin(true));
+    $("winClose").addEventListener("click", () => closeWin(false));
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("win").hidden) closeWin(false); });
+
+    function pop() {
+      const c = ensureAudio(); if (!c) return;
+      const src = noise(c, false), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime;
+      f.type = "bandpass"; f.frequency.value = 500 + Math.random() * 900; g.gain.setValueAtTime(.45, t); g.gain.exponentialRampToValueAtTime(.001, t + .6);
+      src.connect(f).connect(g).connect(c.destination); src.start(t); src.stop(t + .65);
+    }
+    function fireworks(ms: number) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const cv = $("fw") as HTMLCanvasElement, x = cv.getContext("2d")!, dpr = devicePixelRatio || 1, W = innerWidth, H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; x.scale(dpr, dpr);
+      const cols = ["#ffd34d", "#ff6b6b", "#6bd5ff", "#9dff6b", "#ff9bf0", "#ffffff", "#f0a04b"];
+      let rockets: any[] = [], parts: any[] = [], last = 0; const id = ++fwRun, end = performance.now() + ms;
+      function frame(t: number) {
+        if (id !== fwRun) return;
+        if (t < end && t - last > 330) { last = t; rockets.push({ x: W * (.12 + Math.random() * .76), y: H, vx: Math.random() * 2 - 1, vy: -(H / 75 + Math.random() * 4), c: pick(cols) }); }
+        x.globalCompositeOperation = "destination-out"; x.fillStyle = "rgba(0,0,0,.22)"; x.fillRect(0, 0, W, H);
+        x.globalCompositeOperation = "lighter";
+        rockets = rockets.filter((r) => {
+          r.x += r.vx; r.y += r.vy; r.vy += .18; x.fillStyle = r.c; x.fillRect(r.x, r.y, 3, 8);
+          if (r.vy < -1.5) return true;
+          pop(); const n = 50 + ((Math.random() * 40) | 0), c2 = Math.random() < .45 ? pick(cols) : r.c;
+          for (let i = 0; i < n; i++) { const a = (Math.PI * 2 * i) / n, sp = 2 + Math.random() * 4.5; parts.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, l: 1, c: i % 2 ? c2 : r.c }); }
+          return false;
+        });
+        parts = parts.filter((q) => {
+          q.x += q.vx; q.y += q.vy; q.vy += .06; q.vx *= .985; q.vy *= .985; q.l -= .011;
+          x.globalAlpha = Math.max(0, q.l); x.fillStyle = q.c; x.beginPath(); x.arc(q.x, q.y, 2.3, 0, 7); x.fill(); x.globalAlpha = 1;
+          return q.l > 0;
+        });
+        if (t < end || rockets.length || parts.length) requestAnimationFrame(frame); else x.clearRect(0, 0, W, H);
+      }
+      requestAnimationFrame(frame);
+    }
+
     const f2 = document.querySelector(".fan")!.cloneNode(true) as HTMLElement; f2.classList.replace("f1", "f2"); document.body.prepend(f2);
 
     applyCat(); drawTasks(); render();
