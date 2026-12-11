@@ -1,0 +1,272 @@
+---
+const title = "Billu Sir · Exam Hall Pomodoro";
+---
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content="Pomodoro timer jahan Billu Sir, ek chashme wala billa, exam invigilator ki tarah ghoom-ghoom ke check karta hai ki aap padh rahe ho ya nahi." />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <main class="hall">
+    <header class="board">
+      <h1>Pariksha Kaksh No. 7</h1>
+      <p class="chalk" id="chalk">Invigilator: Billu Sir 🐾</p>
+    </header>
+
+    <section class="sheet" id="sheet">
+      <div class="field"><label for="subject">Vishay</label><input id="subject" maxlength="40" placeholder="Aaj kya padh rahe ho?" /></div>
+
+      <div class="tabs" role="tablist">
+        <button data-m="focus" class="on">Padhai 25</button>
+        <button data-m="short">Chhota break 5</button>
+        <button data-m="long">Lamba break 15</button>
+      </div>
+
+      <div class="time" id="time" aria-live="polite">25:00</div>
+      <div class="ink"><span id="bar"></span></div>
+
+      <div class="ctrl">
+        <button id="go" class="big">Paper shuru karo</button>
+        <button id="reset" class="ghost" aria-label="Reset">↺</button>
+      </div>
+
+      <div class="foot">
+        <span>Aaj ke paper:</span><span id="stars" class="stars">—</span>
+      </div>
+      <div class="stamp" id="stamp">PASS</div>
+    </section>
+  </main>
+
+  <div class="sir" id="sir" title="Billu Sir ko pet karo">
+    <div class="bubble" id="bubble">Main Billu Sir. Paper shuru karo!</div>
+    <div class="flip" id="flip">
+      <svg viewBox="0 0 120 150" width="110" height="138" aria-hidden="true">
+        <path class="tail" d="M88 118 q26 -4 22 -34" stroke="#d9812e" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <rect class="leg l1" x="44" y="118" width="12" height="22" rx="6" fill="#d9812e"/>
+        <rect class="leg l2" x="64" y="118" width="12" height="22" rx="6" fill="#d9812e"/>
+        <ellipse cx="60" cy="104" rx="30" ry="26" fill="#f0a04b"/>
+        <ellipse cx="60" cy="110" rx="17" ry="14" fill="#fde7c8"/>
+        <path d="M60 84 l-6 6 6 18 6-18z" fill="#c7403a"/>
+        <g class="board-arm"><rect x="80" y="86" width="26" height="32" rx="3" fill="#8a5a2b"/><rect x="83" y="91" width="20" height="24" fill="#fff"/><path d="M86 97h14M86 102h14M86 107h9" stroke="#9ec3e6" stroke-width="2"/></g>
+        <g class="head">
+          <path d="M30 40 34 8 54 26zM90 40 86 8 66 26z" fill="#f0a04b"/>
+          <path d="M36 30 38 16 48 26zM84 30 82 16 72 26z" fill="#f7b5b5"/>
+          <circle cx="60" cy="52" r="32" fill="#f0a04b"/>
+          <path d="M50 24q10 6 20 0" stroke="#d9812e" stroke-width="3" fill="none"/>
+          <circle cx="38" cy="64" r="6" fill="#f7a1a1" opacity=".7"/><circle cx="82" cy="64" r="6" fill="#f7a1a1" opacity=".7"/>
+          <g class="brow"><path d="M38 36l14 6M82 36l-14 6" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round"/></g>
+          <g class="eyes">
+            <circle cx="47" cy="50" r="10" fill="#fff"/><circle cx="73" cy="50" r="10" fill="#fff"/>
+            <circle class="pupil" cx="47" cy="50" r="4.5" fill="#2b1d12"/><circle class="pupil" cx="73" cy="50" r="4.5" fill="#2b1d12"/>
+          </g>
+          <g class="closed"><path d="M39 51q8 6 16 0M65 51q8 6 16 0" stroke="#2b1d12" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          <circle cx="47" cy="50" r="11" fill="none" stroke="#3b2a1a" stroke-width="3"/><circle cx="73" cy="50" r="11" fill="none" stroke="#3b2a1a" stroke-width="3"/>
+          <path d="M58 50h4M36 48l-6-2M84 48l6-2" stroke="#3b2a1a" stroke-width="3"/>
+          <path d="M57 62h6l-3 4z" fill="#e06b7d"/>
+          <path class="mouth" d="M53 69q3.5 4 7 0q3.5 4 7 0" stroke="#3b2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M28 64h-14M28 69l-13 3M92 64h14M92 69l13 3" stroke="#3b2a1a" stroke-width="1.6"/>
+        </g>
+        <text class="zzz" x="92" y="20" font-size="18" fill="#9ec3e6" font-family="Baloo 2">z z Z</text>
+      </svg>
+    </div>
+  </div>
+
+  <style is:global>
+    :root{--board:#2e4a3c;--board-2:#264033;--paper:#fbfaf3;--rule:#bcd6ee;--margin:#e2574c;--ink:#24448f;--cat:#f0a04b;--text:#2b2420;--chalk:#eef3e8}
+    @media (prefers-color-scheme:dark){:root{--board:#16241d;--board-2:#111c17;--paper:#e9e6da;--rule:#a7bfd6}}
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{background:radial-gradient(circle at 50% 0,var(--board),var(--board-2));color:var(--text);font-family:"Baloo 2",system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
+    .hall{max-width:560px;margin:0 auto;padding:28px 18px 160px}
+    .board{text-align:center;color:var(--chalk);margin-bottom:22px}
+    .board h1{font-family:Kalam,cursive;font-size:clamp(1.8rem,6vw,2.6rem);margin:0;letter-spacing:.5px;text-shadow:0 0 1px #fff8}
+    .chalk{font-family:Kalam,cursive;opacity:.8;margin:.2rem 0 0;min-height:1.5em}
+    .sheet{position:relative;background:var(--paper);border-radius:4px;padding:26px 22px 22px 58px;
+      background-image:linear-gradient(90deg,transparent 44px,var(--margin) 44px,var(--margin) 46px,transparent 46px),repeating-linear-gradient(var(--paper) 0 31px,var(--rule) 31px 32px);
+      box-shadow:0 18px 40px #0006,0 2px 0 #fff inset;transform:rotate(-.6deg)}
+    .field{display:flex;gap:10px;align-items:baseline;font-family:Kalam,cursive}
+    .field label{font-weight:700}
+    .field input{flex:1;border:0;background:transparent;font:inherit;font-size:1.15rem;color:var(--ink);border-bottom:2px dashed #0002;padding:2px 4px;min-width:0}
+    .field input:focus{outline:none;border-bottom-color:var(--ink)}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+    .tabs button{font:600 .95rem "Baloo 2";border:2px solid var(--text);background:transparent;color:var(--text);border-radius:999px;padding:3px 12px;cursor:pointer}
+    .tabs button.on{background:var(--text);color:var(--paper)}
+    .time{font-family:Kalam,cursive;font-weight:700;color:var(--ink);font-size:clamp(4.5rem,20vw,7.5rem);line-height:1.05;text-align:center;margin:10px 0 4px}
+    .ink{height:8px;background:#0001;border-radius:8px;overflow:hidden}
+    .ink span{display:block;height:100%;width:0;background:var(--ink);border-radius:8px;transition:width .3s linear}
+    .ctrl{display:flex;gap:10px;justify-content:center;margin-top:20px}
+    .big{font:800 1.15rem "Baloo 2";background:var(--cat);color:#3b2a1a;border:3px solid #3b2a1a;border-radius:14px;padding:8px 26px;cursor:pointer;box-shadow:0 5px 0 #3b2a1a;transition:transform .08s}
+    .big:active{transform:translateY(4px);box-shadow:0 1px 0 #3b2a1a}
+    .ghost{font-size:1.4rem;width:52px;border:3px solid #3b2a1a;border-radius:14px;background:transparent;color:#3b2a1a;cursor:pointer}
+    button:focus-visible,input:focus-visible{outline:3px solid var(--margin);outline-offset:2px}
+    .foot{display:flex;gap:8px;margin-top:20px;font-family:Kalam,cursive;align-items:center}
+    .stars{font-size:1.2rem;letter-spacing:2px}
+    .stamp{position:absolute;right:18px;top:40%;font:800 2.6rem "Baloo 2";color:var(--margin);border:5px double var(--margin);padding:0 14px;border-radius:8px;transform:rotate(-16deg) scale(2.4);opacity:0;pointer-events:none}
+    .stamp.hit{animation:stamp .5s cubic-bezier(.3,1.6,.5,1) forwards}
+    @keyframes stamp{to{transform:rotate(-16deg) scale(1);opacity:.85}}
+
+    .sir{position:fixed;left:0;top:0;z-index:20;transition:transform 3s ease-in-out;cursor:pointer;user-select:none;will-change:transform}
+    .flip{transition:transform .3s}
+    .flip.left{transform:scaleX(-1)}
+    .sir svg{display:block;filter:drop-shadow(0 8px 6px #0005);overflow:visible}
+    .bubble{position:absolute;bottom:100%;left:50%;transform:translateX(-50%) scale(.6);opacity:0;transition:.25s;white-space:nowrap;background:#fff;color:var(--text);font:600 .95rem "Baloo 2";padding:6px 12px;border-radius:14px;border:2.5px solid #3b2a1a;max-width:80vw}
+    .bubble::after{content:"";position:absolute;left:50%;top:100%;border:8px solid transparent;border-top-color:#3b2a1a;transform:translateX(-50%)}
+    .bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
+    .walking .leg{animation:step .4s infinite alternate ease-in-out;transform-box:fill-box;transform-origin:top}
+    .walking .l2{animation-delay:.2s}
+    .walking svg{animation:bob .4s infinite alternate}
+    @keyframes step{from{transform:rotate(14deg)}to{transform:rotate(-14deg)}}
+    @keyframes bob{to{transform:translateY(-3px)}}
+    .tail{animation:wag 1.6s infinite ease-in-out;transform-origin:88px 118px}
+    @keyframes wag{50%{transform:rotate(12deg)}}
+    .brow,.closed,.zzz{display:none}
+    .angry .brow{display:block}
+    .angry svg{animation:shake .12s 6}
+    @keyframes shake{50%{transform:translateX(4px) rotate(3deg)}}
+    .peek .head{transform:translateY(6px) rotate(-8deg);transform-origin:60px 80px;transition:.4s}
+    .sleep .eyes{display:none}.sleep .closed,.sleep .zzz{display:block}
+    .zzz{animation:float 2s infinite}
+    @keyframes float{50%{transform:translateY(-6px)}}
+    .pupil{transition:transform .15s}
+    .fx{position:fixed;z-index:30;pointer-events:none;font-size:1.6rem;animation:fly 1.4s ease-out forwards}
+    @keyframes fly{to{transform:translate(var(--dx),-140px) rotate(var(--r));opacity:0}}
+    @media (prefers-reduced-motion:reduce){.sir{transition-duration:.01s}.walking .leg,.walking svg,.tail,.zzz{animation:none}}
+    @media (max-width:520px){.sheet{padding-left:52px}.sir svg{width:84px;height:105px}}
+  </style>
+
+  <script>
+    const $ = (id) => document.getElementById(id)!;
+    const MODES: Record<string, number> = { focus: 25 * 60, short: 5 * 60, long: 15 * 60 };
+    const LINES = {
+      idle: ["Paper shuru karo, main dekh raha hoon 👀", "Kalam uthao bhai!", "Bell baj chuki hai 🔔", "Vishay likho, phir shuru"],
+      focus: ["Hmm… achha likh rahe ho 🧐", "Nakal nahi chalegi!", "Phone neeche rakho 📵", "Shabash, lage raho ✍️", "Idhar-udhar mat dekho", "*clipboard pe kuch likhta hai*", "Main sab dekh raha hoon…", "Dhyan paper pe!"],
+      peek: ["Zara dikhao kya likha…", "Achha achha 😼", "Hmm, sahi ja rahe ho"],
+      brk: ["Zzz… break hai, chill karo", "Paani pi lo 💧", "Thoda stretch karo 🙆"],
+    };
+    const pick = (a: string[]) => a[Math.floor(Math.random() * a.length)];
+
+    let mode = "focus", left = MODES.focus, running = false, endAt = 0, tick: number | undefined;
+    let done = 0;
+    try { const s = JSON.parse(localStorage.getItem("billu") || "{}"); if (s.day === new Date().toDateString()) done = s.done || 0; } catch {}
+    const save = () => { try { localStorage.setItem("billu", JSON.stringify({ day: new Date().toDateString(), done })); } catch {} };
+
+    const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    function render() {
+      $("time").textContent = fmt(left);
+      ($("bar") as HTMLElement).style.width = `${100 - (left / MODES[mode]) * 100}%`;
+      $("stars").textContent = done ? "⭐".repeat(done) : "—";
+      $("go").textContent = running ? "Ruko" : left < MODES[mode] ? "Aage likho" : mode === "focus" ? "Paper shuru karo" : "Break shuru karo";
+      document.title = running ? `${fmt(left)} · Billu Sir` : "Billu Sir · Exam Hall Pomodoro";
+    }
+    function setMode(m: string) {
+      mode = m; running = false; clearInterval(tick); left = MODES[m];
+      document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", (b as HTMLElement).dataset.m === m));
+      $("stamp").classList.remove("hit"); render(); sirMood();
+    }
+    function start() {
+      running = true; endAt = Date.now() + left * 1000;
+      tick = window.setInterval(() => {
+        left = Math.max(0, Math.round((endAt - Date.now()) / 1000)); render();
+        if (left === 0) finish();
+      }, 250);
+      say(mode === "focus" ? "Samay shuru! Kalam chalao ✍️" : pick(LINES.brk)); sirMood(); render();
+    }
+    function pause() { running = false; clearInterval(tick); render(); say(mode === "focus" ? "Ruk kyu gaye? 🤨" : "Theek hai"); sirMood(); }
+    function finish() {
+      running = false; clearInterval(tick); beep();
+      if (mode === "focus") {
+        done++; save(); $("stamp").classList.add("hit"); say("PASS! Shabash beta 🎉", 4000); burst(["⭐", "🎉", "🐾", "✨"]);
+        setTimeout(() => setMode(done % 4 === 0 ? "long" : "short"), 2600);
+      } else { say("Break khatam! Wapas paper pe 📝", 4000); setMode("focus"); }
+    }
+    $("go").addEventListener("click", () => (running ? pause() : start()));
+    $("reset").addEventListener("click", () => { setMode(mode); say("Naya paper, nayi shuruaat"); });
+    document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setMode((b as HTMLElement).dataset.m!)));
+
+    function beep() {
+      try { const c = new AudioContext(); [0, .25, .5].forEach((t, i) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = [660, 880, 990][i]; g.gain.setValueAtTime(.2, c.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + t + .22); o.connect(g).connect(c.destination); o.start(c.currentTime + t); o.stop(c.currentTime + t + .25); }); } catch {}
+    }
+    function burst(set: string[], x = innerWidth / 2, y = innerHeight / 2) {
+      for (let i = 0; i < 16; i++) { const e = document.createElement("span"); e.className = "fx"; e.textContent = pick(set);
+        e.style.left = x + "px"; e.style.top = y + "px"; e.style.setProperty("--dx", (Math.random() * 300 - 150) + "px"); e.style.setProperty("--r", (Math.random() * 360) + "deg");
+        document.body.appendChild(e); setTimeout(() => e.remove(), 1500); }
+    }
+
+    // ---------- Billu Sir: the invigilator ----------
+    const sir = $("sir"), flip = $("flip"), bubble = $("bubble");
+    let pos = { x: 20, y: innerHeight - 170 }, bubbleT: number | undefined, busy = false;
+    sir.style.transform = `translate(${pos.x}px,${pos.y}px)`;
+    function say(t: string, ms = 2800) { bubble.textContent = t; bubble.classList.add("show"); clearTimeout(bubbleT); bubbleT = window.setTimeout(() => bubble.classList.remove("show"), ms); }
+    function sirMood() { sir.classList.toggle("sleep", running && mode !== "focus"); }
+    function walkTo(x: number, y: number) {
+      x = Math.max(8, Math.min(innerWidth - 120, x)); y = Math.max(70, Math.min(innerHeight - 150, y));
+      flip.classList.toggle("left", x < pos.x); sir.classList.add("walking"); sir.classList.remove("peek");
+      pos = { x, y }; sir.style.transform = `translate(${x}px,${y}px)`;
+      return new Promise<void>((r) => setTimeout(() => { sir.classList.remove("walking"); r(); }, 3000));
+    }
+    async function patrol() {
+      if (!busy && !(running && mode !== "focus")) {
+        busy = true;
+        const sheet = $("sheet").getBoundingClientRect();
+        if (running && Math.random() < 0.45) {
+          const side = Math.random() < .5 ? sheet.left - 90 : sheet.right - 30;
+          await walkTo(side, sheet.top + sheet.height * (0.2 + Math.random() * 0.5));
+          flip.classList.toggle("left", side > sheet.left); sir.classList.add("peek"); say(pick(LINES.peek));
+        } else {
+          await walkTo(Math.random() * innerWidth, Math.random() * innerHeight);
+          if (Math.random() < .6) say(pick(running ? LINES.focus : LINES.idle));
+        }
+        busy = false;
+      } else if (running && mode !== "focus" && !busy) {
+        busy = true; await walkTo(innerWidth - 140, innerHeight - 160); flip.classList.add("left"); busy = false;
+        if (Math.random() < .3) say(pick(LINES.brk));
+      }
+      setTimeout(patrol, 3500 + Math.random() * 4000);
+    }
+    setTimeout(patrol, 1500);
+
+    // eyes follow the cursor
+    const pupils = sir.querySelectorAll<SVGElement>(".pupil");
+    let lastMove = { x: 0, y: 0, t: 0 }, jitter = 0, scolded = 0;
+    addEventListener("pointermove", (e) => {
+      const r = sir.getBoundingClientRect(); let dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .35);
+      const d = Math.hypot(dx, dy) || 1; if (flip.classList.contains("left")) dx = -dx;
+      pupils.forEach((p) => (p.style.transform = `translate(${(dx / d) * 3.5}px,${(dy / d) * 3.5}px)`));
+      const now = performance.now();
+      jitter = Math.max(0, jitter * 0.97 + Math.hypot(e.clientX - lastMove.x, e.clientY - lastMove.y) - 4);
+      lastMove = { x: e.clientX, y: e.clientY, t: now };
+      if (running && mode === "focus" && jitter > 900 && now - scolded > 15000) {
+        scolded = now; jitter = 0; sir.classList.add("angry"); say("Shant baitho! Mouse mat ghumao 😾", 3000);
+        setTimeout(() => sir.classList.remove("angry"), 1200);
+      }
+    });
+
+    // caught leaving the tab
+    let awayAt = 0;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { if (running && mode === "focus") awayAt = Date.now(); return; }
+      if (!awayAt) return;
+      const sec = Math.round((Date.now() - awayAt) / 1000); awayAt = 0;
+      if (sec < 4) return;
+      sir.classList.add("angry"); say(sec > 60 ? `${Math.round(sec / 60)} min kahan the?! 😾` : `${sec} second kahan gaye the? 🤨`, 4000);
+      setTimeout(() => sir.classList.remove("angry"), 1500);
+      $("chalk").textContent = "Billu Sir ki diary: tab badla ✍️";
+    });
+
+    // pet Billu Sir
+    sir.addEventListener("click", (e) => {
+      sir.classList.remove("sleep"); say(running && mode === "focus" ? "Meow… mujhe baad me pyaar karna, pehle padhai! 😹" : "Purrr… 💕");
+      burst(["💕", "🐾"], e.clientX, e.clientY); setTimeout(sirMood, 2500);
+    });
+
+    render();
+  </script>
+</body>
+</html>
