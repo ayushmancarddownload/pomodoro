@@ -28,7 +28,9 @@ const title = "Billu Sir · Exam Hall Pomodoro";
       <p class="chalk" id="chalk">Invigilator: Billu Sir 🐾</p>
       <nav class="tools">
         <button id="bSound" title="Ambient sound">🎵 <span id="soundName">Shaant</span></button>
-        <button id="bReport" title="Report card">📒 Report card</button>
+        <button id="bGames" title="Break games">🎮 Games</button>
+        <button id="bLofi" title="Lofi music">📻 Lofi</button>
+        <button id="bReport" title="Report card">📒 Report</button>
         <button id="bSet" title="Settings">⚙️</button>
         <button id="bFull" title="Fullscreen (F)">⛶</button>
       </nav>
@@ -193,7 +195,7 @@ const title = "Billu Sir · Exam Hall Pomodoro";
       <p class="remark" id="rRemark"></p>
       <p class="lbl">Medals</p><div class="medals" id="rMed"></div>
       <p class="lbl">Aaj ke paper</p><ul class="hist" id="rHist"></ul>
-      <div class="row"><button class="big sm" value="ok">Theek hai</button></div>
+      <div class="row"><button type="button" class="ghost wide" id="bShare">📤 Share card</button><button class="big sm" value="ok">Theek hai</button></div>
     </form>
   </dialog>
 
@@ -208,8 +210,33 @@ const title = "Billu Sir · Exam Hall Pomodoro";
         <div><b id="wToday">1</b><span>aaj ke paper</span></div>
         <div><b id="wGrade">A+</b><span>is paper ka grade</span></div>
       </div>
-      <div class="ctrl"><button class="big" id="winGo">Break shuru karo ☕</button><button class="ghost wide" id="winClose">Baad me</button></div>
+      <div class="ctrl"><button class="big" id="winGo">Break shuru karo ☕</button><button class="ghost wide" id="winClose">Baad me</button><button class="ghost" id="winShare" title="Share card">📤</button></div>
     </div>
+  </div>
+  <dialog id="dGame">
+    <div class="card game">
+      <div class="gHead"><h2 id="gTitle">Break Games 🎮</h2><button type="button" class="ghost" id="gX" aria-label="Band karo">✕</button></div>
+      <div class="gList" id="gList">
+        <button data-g="fish">🐟<b>Machhli Pakdo</b><span>Best: <i data-best="fish">0</i></span></button>
+        <button data-g="bubble">🫧<b>Bulbule Phodo</b><span>Best: <i data-best="bubble">0</i></span></button>
+        <button data-g="catch">🧺<b>Tiffin Pakdo</b><span>Best: <i data-best="catch">0</i></span></button>
+        <button data-g="memory">🃏<b>Jodi Milao</b><span>Best: <i data-best="memory">0</i></span></button>
+        <button data-g="phone">📱<b>Phone Jabt Karo</b><span>Best: <i data-best="phone">0</i></span></button>
+      </div>
+      <div id="gPlay" hidden>
+        <div class="gBar"><span>⭐ <b id="gScore">0</b></span><span>⏱ <b id="gTime">30</b></span><button type="button" class="ghost wide" id="gBack">← Games</button></div>
+        <p class="gHelp" id="gHelp"></p>
+        <div class="gArea" id="gArea"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="lofi" id="lofi" hidden>
+    <span class="disc">💿</span>
+    <div class="lfInfo"><b id="lfName">Chai aur Kitaab</b><small>Billu FM · lofi</small></div>
+    <button id="lfPlay" aria-label="Play/Pause">▶</button><button id="lfNext" aria-label="Agla gaana">⏭</button>
+    <input type="range" id="lfVol" min="0" max="1" step="0.05" value="0.6" aria-label="Awaaz" />
+    <button id="lfX" aria-label="Band karo">✕</button>
   </div>
   <div class="toast" id="toast" role="status"></div>
 
@@ -344,6 +371,39 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     .winStats b{display:block;font-size:1.6rem;color:var(--ink);line-height:1.1}
     .winStats span{font-size:.72rem;opacity:.7}
     .ghost.wide{width:auto;padding:0 14px;font:700 1rem "Baloo 2"}
+    #dGame{max-width:min(580px,95vw)}
+    .gHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.gHead h2{margin:0}
+    .gList{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+    .gList button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border:3px solid #3b2a1a;border-radius:16px;background:#fff;font-size:2.3rem;cursor:pointer;box-shadow:0 4px 0 #3b2a1a;transition:transform .1s}
+    .gList button:active{transform:translateY(3px);box-shadow:0 1px 0 #3b2a1a}
+    .gList b{font:800 1rem "Baloo 2";color:var(--text)}.gList span{font:500 .78rem "Baloo 2";color:var(--text);opacity:.6}.gList i{font-style:normal}
+    .gBar{display:flex;gap:16px;align-items:center;font-weight:800;font-size:1.1rem}.gBar button{margin-left:auto;height:34px}
+    .gHelp{font-size:.85rem;opacity:.7;margin:2px 0 8px}
+    .gArea{position:relative;height:min(56vh,420px);border-radius:14px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;border:3px solid #3b2a1a;background:linear-gradient(#bfe6ff,#5fb2e6)}
+    .gArea[data-g=bubble]{background:linear-gradient(#2b3f6b,#5a7cc0)}
+    .gArea[data-g=catch]{background:linear-gradient(#fff4d6,#ffcf70)}
+    .gArea[data-g=memory]{background:#f1ead8}
+    .gArea[data-g=phone]{background:var(--board)}
+    .gItem{position:absolute;left:0;top:0;font-size:2.3rem;line-height:1;border:0;background:none;padding:4px;cursor:pointer;will-change:transform}
+    .gBasket{position:absolute;bottom:8px;left:0;font-size:3.2rem;line-height:1;will-change:transform;pointer-events:none}
+    .gFloat{position:absolute;font:800 1.3rem "Baloo 2";pointer-events:none;animation:gf .7s forwards;z-index:2}
+    @keyframes gf{to{transform:translateY(-44px);opacity:0}}
+    .gEnd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:4px;background:#fffffff0;z-index:3;animation:pop .35s}
+    .gEnd div{font-size:3.6rem;line-height:1}.gEnd h3{font-family:Kalam,cursive;font-size:1.8rem;margin:0;color:var(--margin)}.gEnd p{margin:0 0 8px}
+    .mem{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:8px;padding:10px;height:100%}
+    .mem button{font-size:clamp(1.6rem,6vw,2.3rem);border:3px solid #3b2a1a;border-radius:12px;background:var(--accent);cursor:pointer;transition:transform .2s,background .2s}
+    .mem button.open{background:#fff;transform:scale(1.05)}.mem button.done{opacity:.45;transform:scale(.92)}
+    .desks{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px;padding:12px;height:100%}
+    .desks button{border:0;border-radius:14px;background:#8a5a2b;box-shadow:inset 0 -10px 0 #0003;font-size:clamp(2rem,8vw,2.8rem);cursor:pointer;transition:transform .12s}
+    .desks button.up{transform:translateY(-4px);background:#a06a36}
+    .lofi{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:6px;background:var(--paper);color:var(--text);border:3px solid #3b2a1a;border-radius:16px;padding:6px 8px;box-shadow:0 8px 20px #0005;max-width:calc(100vw - 24px)}
+    .lofi[hidden]{display:none}
+    .lofi .disc{font-size:1.8rem;line-height:1}.lofi.on .disc{animation:spin 3s linear infinite}
+    .lfInfo{min-width:0}.lfInfo b{display:block;font-size:.88rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}.lfInfo small{font-size:.68rem;opacity:.6}
+    .lofi button{border:0;background:none;font-size:1.15rem;cursor:pointer;width:34px;height:34px;border-radius:50%;color:var(--text)}
+    .lofi button:hover{background:#0000000d}
+    .lofi input{width:72px;accent-color:var(--ink)}
+    @media (max-width:420px){.lofi input{display:none}.tools{gap:5px}}
     .toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-160%);background:var(--paper);color:var(--text);border:3px solid #3b2a1a;border-radius:14px;padding:8px 18px;font-weight:700;z-index:40;transition:transform .45s cubic-bezier(.3,1.5,.5,1);box-shadow:0 8px 20px #0005}
     .toast.show{transform:translate(-50%,0)}
     .flip{transition:transform .3s}.flip.left{transform:scaleX(-1)}
@@ -391,7 +451,7 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     .seg button{font:600 .9rem "Baloo 2";border:0;background:transparent;padding:4px 14px;cursor:pointer;color:var(--text)}
     .seg button.on{background:var(--text);color:var(--paper)}
     .chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.95rem}
-    .row{display:flex;justify-content:flex-end;margin-top:16px}
+    .row{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
     .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;text-align:center}
     .statgrid div{background:#fff;border:2px solid #0001;border-radius:10px;padding:8px 4px}
     .statgrid b{display:block;font-size:1.6rem;color:var(--ink);line-height:1.1}
@@ -440,7 +500,7 @@ const title = "Billu Sir · Exam Hall Pomodoro";
       idle: ["Paper shuru karo, main dekh raha hoon 👀", "Kalam uthao bhai!", "Bell baj chuki hai 🔔", "Syllabus likh lo pehle"],
       focus: ["Hmm… achha likh rahe ho 🧐", "Nakal nahi chalegi!", "Phone neeche rakho 📵", "Shabash, lage raho ✍️", "Idhar-udhar mat dekho", "*clipboard pe kuch likhta hai*", "Main sab dekh raha hoon…", "Dhyan paper pe!", "Pichhe wale, shant!"],
       peek: ["Zara dikhao kya likha…", "Achha achha 😼", "Hmm, sahi ja rahe ho", "Handwriting sundar hai 👌"],
-      brk: ["Zzz…", "Paani pi lo 💧", "Thoda stretch karo 🙆", "Aankhein band karke aaram"],
+      brk: ["🎮 Break hai, game khel lo!", "📻 Lofi chala lo, aaram karo", "Zzz…", "Paani pi lo 💧", "Thoda stretch karo 🙆", "Aankhein band karke aaram"],
     };
 
     const CHARS: any = {
@@ -774,9 +834,224 @@ const title = "Billu Sir · Exam Hall Pomodoro";
     $("styles").addEventListener("click", (e: any) => { const b = e.target.closest("button"); if (b) setFace(b.dataset.s); });
     $("face").addEventListener("click", () => setFace(FACES[(FACES.indexOf(cfg.face) + 1) % FACES.length]));
 
+    // ---------- break games ----------
+    const GN: any = { fish: "Machhli Pakdo 🐟", bubble: "Bulbule Phodo 🫧", catch: "Tiffin Pakdo 🧺", memory: "Jodi Milao 🃏", phone: "Phone Jabt Karo 📱" };
+    const GH: any = {
+      fish: "Machhliyon pe tap karo. 🐠 = +3, 👢 joota = -2",
+      bubble: "Bulbule phodo! 🌟 sitara = +5",
+      catch: "Tokri ko ungli/mouse se ghumao. Khana pakdo, 📱 phone se bacho (-3)",
+      memory: "Ek jaise jode milao. Jaldi khatam = bonus number",
+      phone: "Desk pe 📱 dikhe to jabt karo! 📚 kitaab mat chheeno (-2)",
+    };
+    let G: any = null;
+    function openGames() {
+      if (running && mode === "focus") { say("Padhai ke time game? Bilkul nahi! 😾", 3000); mood("angry", 1200); return; }
+      const best = LS.get("billu-best", {}); document.querySelectorAll("[data-best]").forEach((i: any) => (i.textContent = best[i.dataset.best] || 0));
+      $("gList").hidden = false; $("gPlay").hidden = true; $("gTitle").textContent = "Break Games 🎮";
+      if (!$("dGame").open) $("dGame").showModal();
+    }
+    function stopGame() { if (!G) return; G.alive = false; G.ids.forEach((i: any) => clearInterval(i)); cancelAnimationFrame(G.raf); $("gArea").onpointermove = null; $("gArea").onpointerdown = null; }
+    function startGame(id: string) {
+      stopGame(); const A = $("gArea"); A.innerHTML = ""; A.dataset.g = id;
+      $("gList").hidden = true; $("gPlay").hidden = false; $("gTitle").textContent = GN[id]; $("gHelp").textContent = GH[id];
+      const g = (G = { id, score: 0, t: id === "memory" ? 60 : 30, ids: [], raf: 0, alive: true });
+      $("gScore").textContent = 0; $("gTime").textContent = g.t;
+      g.ids.push(setInterval(() => { if (!g.alive) return; g.t--; $("gTime").textContent = Math.max(0, g.t); if (g.t <= 0) endGame(); }, 1000));
+      requestAnimationFrame(() => GAMES[id](A, A.clientWidth, A.clientHeight, g));
+    }
+    function addScore(n: number, el?: HTMLElement) {
+      G.score = Math.max(0, G.score + n); $("gScore").textContent = G.score;
+      if (!el) return;
+      const A = $("gArea"), rr = el.getBoundingClientRect(), ar = A.getBoundingClientRect(), f = document.createElement("span");
+      f.className = "gFloat"; f.textContent = (n > 0 ? "+" : "") + n; f.style.color = n > 0 ? "#1a7f37" : "#d1242f";
+      f.style.left = rr.left - ar.left + rr.width / 2 - 10 + "px"; f.style.top = rr.top - ar.top + "px"; A.appendChild(f); setTimeout(() => f.remove(), 700);
+    }
+    function endGame() {
+      if (!G || !G.alive) return; stopGame();
+      const best = LS.get("billu-best", {}), id = G.id, rec = G.score > (best[id] || 0);
+      if (rec) { best[id] = G.score; LS.set("billu-best", best); }
+      const end = document.createElement("div"); end.className = "gEnd";
+      end.innerHTML = `<div>${ch().e}</div><h3>${rec ? "Naya record! 🏆" : "Khel khatam!"}</h3><p>Score: <b>${G.score}</b> · Best: ${best[id] || 0}</p><button class="big sm">Phir se khelo</button>`;
+      end.querySelector("button")!.addEventListener("click", () => startGame(id)); $("gArea").appendChild(end); bell(1);
+    }
+    function item(A: HTMLElement, emo: string, x: number, y: number, pts: number) {
+      const e = document.createElement("button"); e.className = "gItem"; e.textContent = emo; e.style.left = x + "px"; e.style.top = y + "px";
+      e.addEventListener("pointerdown", (ev) => { ev.preventDefault(); if (!G?.alive) return; addScore(pts, e); e.remove(); }, { once: true });
+      A.appendChild(e); return e;
+    }
+    const GAMES: any = {
+      fish(A: HTMLElement, W: number, H: number, g: any) {
+        g.ids.push(setInterval(() => {
+          const r = Math.random(), emo = r < .12 ? "👢" : r < .27 ? "🐠" : "🐟", pts = emo === "👢" ? -2 : emo === "🐠" ? 3 : 1, ltr = Math.random() < .5;
+          const e = item(A, emo, ltr ? -56 : W + 6, 14 + Math.random() * (H - 80), pts), fl = ltr ? " scaleX(-1)" : "";
+          e.animate([{ transform: `translateX(0)${fl}` }, { transform: `translateX(${ltr ? W + 70 : -W - 70}px)${fl}` }], { duration: 2000 + Math.random() * 2200 }).onfinish = () => e.remove();
+        }, 550));
+      },
+      bubble(A: HTMLElement, W: number, H: number, g: any) {
+        g.ids.push(setInterval(() => {
+          const gold = Math.random() < .1, sw = Math.random() * 60 - 30, e = item(A, gold ? "🌟" : "🫧", Math.random() * (W - 56), H + 4, gold ? 5 : 1);
+          e.animate([{ transform: "translate(0,0)" }, { transform: `translate(${sw}px,${-(H / 2 + 30)}px)` }, { transform: `translate(${-sw}px,${-(H + 70)}px)` }], { duration: 2600 + Math.random() * 2000 }).onfinish = () => e.remove();
+        }, 380));
+      },
+      catch(A: HTMLElement, W: number, H: number, g: any) {
+        const food = ({ cat: "🐟", bear: "🍯", panda: "🎋", bunny: "🥕", dog: "🦴" } as any)[cfg.char] || "🍎";
+        const bk = document.createElement("div"); bk.className = "gBasket"; bk.textContent = "🧺"; A.appendChild(bk);
+        const al = A.getBoundingClientRect().left; let bx = W / 2, items: any[] = [], last = 0; const t0 = performance.now();
+        A.onpointermove = (e: PointerEvent) => { bx = Math.max(28, Math.min(W - 28, e.clientX - al)); };
+        A.onpointerdown = A.onpointermove as any;
+        const step = (t: number) => {
+          if (!g.alive) return;
+          const sp = 1 + (t - t0) / 15000;
+          if (t - last > 650 / sp) {
+            last = t; const ph = Math.random() < .25, e = document.createElement("span"); e.className = "gItem"; e.textContent = ph ? "📱" : food; A.appendChild(e);
+            items.push({ e, x: 10 + Math.random() * (W - 56), y: -44, v: (2.2 + Math.random() * 1.6) * sp, ph });
+          }
+          bk.style.transform = `translateX(${bx - 28}px)`;
+          items = items.filter((it) => {
+            it.y += it.v; it.e.style.transform = `translate(${it.x}px,${it.y}px)`;
+            if (it.y > H - 100 && it.y < H - 50 && Math.abs(it.x + 22 - bx) < 44) { addScore(it.ph ? -3 : 1, it.e); it.e.remove(); return false; }
+            if (it.y > H) { it.e.remove(); return false; }
+            return true;
+          });
+          g.raf = requestAnimationFrame(step);
+        };
+        g.raf = requestAnimationFrame(step);
+      },
+      memory(A: HTMLElement, W: number, H: number, g: any) {
+        const em = ["📚", "✏️", "📐", "🧪", "🌍", "🎒"], cards = [...em, ...em].sort(() => Math.random() - .5);
+        const box = document.createElement("div"); box.className = "mem"; A.appendChild(box);
+        let open: HTMLButtonElement[] = [], pairs = 6, lock = false;
+        cards.forEach((c) => {
+          const b = document.createElement("button"); b.textContent = "❓"; box.appendChild(b);
+          b.addEventListener("click", () => {
+            if (lock || !g.alive || b.classList.contains("open")) return;
+            b.textContent = c; b.classList.add("open"); open.push(b); if (open.length < 2) return;
+            const [x, y] = open; open = [];
+            if (x.textContent === y.textContent) { x.classList.add("done"); y.classList.add("done"); addScore(10, y); if (--pairs === 0) { addScore(g.t); endGame(); } }
+            else { lock = true; setTimeout(() => { [x, y].forEach((z) => { z.textContent = "❓"; z.classList.remove("open"); }); lock = false; }, 650); }
+          });
+        });
+      },
+      phone(A: HTMLElement, W: number, H: number, g: any) {
+        const box = document.createElement("div"); box.className = "desks"; A.appendChild(box);
+        const cells = [...Array(9)].map(() => { const b = document.createElement("button"); box.appendChild(b); return b; });
+        const clear = (c: HTMLElement) => { delete c.dataset.k; c.textContent = ""; c.classList.remove("up"); };
+        let sp = 950;
+        const next = () => {
+          if (!g.alive) return;
+          const free = cells.filter((c) => !c.dataset.k);
+          if (free.length) {
+            const c = free[Math.floor(Math.random() * free.length)], book = Math.random() < .22;
+            c.dataset.k = book ? "b" : "p"; c.textContent = book ? "📚" : "📱"; c.classList.add("up");
+            g.ids.push(setTimeout(() => c.dataset.k && clear(c), sp));
+          }
+          sp = Math.max(480, sp - 14); g.ids.push(setTimeout(next, sp * .65));
+        };
+        cells.forEach((c) => c.addEventListener("pointerdown", (e) => { e.preventDefault(); const k = c.dataset.k; if (!k || !g.alive) return; addScore(k === "p" ? 1 : -2, c); clear(c); }));
+        next();
+      },
+    };
+    $("bGames").addEventListener("click", openGames);
+    $("gList").addEventListener("click", (e: any) => { const b = e.target.closest("button"); if (b) startGame(b.dataset.g); });
+    $("gBack").addEventListener("click", () => { stopGame(); openGames(); });
+    $("gX").addEventListener("click", () => $("dGame").close());
+    $("dGame").addEventListener("close", stopGame);
+
+    // ---------- lofi radio (music generated live, no files, no copyright) ----------
+    const TRACKS = [
+      { n: "Chai aur Kitaab", bpm: 72, c: [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]] },
+      { n: "Baarish wali Shaam", bpm: 68, c: [[57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65], [52, 55, 59, 64]] },
+      { n: "Raat ki Padhai", bpm: 76, c: [[50, 53, 57, 60], [55, 58, 62, 65], [48, 52, 55, 58], [53, 57, 60, 64]] },
+      { n: "Library ki Dopahar", bpm: 70, c: [[48, 52, 55, 59], [45, 48, 52, 55], [50, 53, 57, 60], [43, 47, 50, 53]] },
+    ];
+    const lf: any = { on: false, t: 0, step: 0, next: 0, iv: 0, out: null, dly: null, nb: null };
+    const hz = (m: number) => 440 * 2 ** ((m - 69) / 12);
+    function lfInit(c: AudioContext) {
+      if (lf.out) return;
+      const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3000; g.gain.value = +$("lfVol").value; g.connect(lp).connect(c.destination); lf.out = g;
+      const d = c.createDelay(); d.delayTime.value = .33; const fb = c.createGain(); fb.gain.value = .32; d.connect(fb).connect(d); d.connect(g); lf.dly = d;
+      const b = c.createBuffer(1, c.sampleRate, c.sampleRate), data = b.getChannelData(0); for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1; lf.nb = b;
+    }
+    function tone(c: AudioContext, f: number, t: number, du: number, type: OscillatorType, vol: number, dest: AudioNode, a = .02) {
+      const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + du);
+      o.connect(g).connect(dest); o.start(t); o.stop(t + du + .05);
+    }
+    function nz(c: AudioContext, t: number, du: number, vol: number, type: BiquadFilterType, fq: number) {
+      const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = lf.nb; f.type = type; f.frequency.value = fq;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + du); s.connect(f).connect(g).connect(lf.out); s.start(t, Math.random() * .5); s.stop(t + du + .02);
+    }
+    function lfStep(c: AudioContext, st: number, t: number, sd: number) {
+      const tr = TRACKS[lf.t], cd = tr.c[Math.floor(st / 16) % tr.c.length], i = st % 16;
+      if (i === 0) { cd.forEach((m) => tone(c, hz(m), t, sd * 16, "triangle", .04, lf.out, .3)); tone(c, hz(cd[0] - 24), t, sd * 6, "sine", .22, lf.out); }
+      if (i === 10) tone(c, hz(cd[0] - 24), t, sd * 5, "sine", .18, lf.out);
+      if (i === 0 || i === 10) { const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(42, t + .25); g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.connect(g).connect(lf.out); o.start(t); o.stop(t + .32); }
+      if (i === 4 || i === 12) nz(c, t, .18, .14, "bandpass", 1800);
+      if (i % 2 === 0) nz(c, t, .04, i % 4 ? .03 : .045, "highpass", 7000);
+      if (i % 2 === 0 && Math.random() < .28) { const f = hz(cd[Math.floor(Math.random() * 4)] + 12); tone(c, f, t, sd * 3, "sine", .06, lf.out); tone(c, f, t, sd * 3, "sine", .03, lf.dly); }
+      if (Math.random() < .12) nz(c, t + Math.random() * sd, .012, .04, "highpass", 3000);
+    }
+    function lfTick() {
+      const c = ac!, sd = 60 / TRACKS[lf.t].bpm / 4, ahead = document.hidden ? 1.4 : .15;
+      while (lf.next < c.currentTime + ahead) { lfStep(c, lf.step, lf.next + (lf.step % 4 === 2 ? sd * .3 : 0), sd); lf.next += sd; lf.step++; }
+    }
+    function lfPlay(on: boolean) {
+      const c = ensureAudio(); if (!c) return; lfInit(c); lf.on = on; clearInterval(lf.iv);
+      if (on) { lf.next = c.currentTime + .05; lf.step = 0; lf.iv = setInterval(lfTick, 40); }
+      $("lfPlay").textContent = on ? "⏸" : "▶"; $("lofi").classList.toggle("on", on); $("lfName").textContent = TRACKS[lf.t].n;
+    }
+    $("bLofi").addEventListener("click", () => { const pl = $("lofi"); pl.hidden = !pl.hidden; lfPlay(!pl.hidden); if (!pl.hidden) say(`📻 ${TRACKS[lf.t].n} chal raha hai`); });
+    $("lfPlay").addEventListener("click", () => lfPlay(!lf.on));
+    $("lfNext").addEventListener("click", () => { lf.t = (lf.t + 1) % TRACKS.length; lfPlay(true); });
+    $("lfVol").addEventListener("input", (e: any) => { if (lf.out) lf.out.gain.value = +e.target.value; });
+    $("lfX").addEventListener("click", () => { lfPlay(false); $("lofi").hidden = true; });
+
+    // ---------- share card (image for WhatsApp / Instagram) ----------
+    async function shareCard() {
+      try { await Promise.all(["700 60px Kalam", "800 80px 'Baloo 2'", "500 30px 'Baloo 2'"].map((f) => document.fonts.load(f))); } catch {}
+      const c = document.createElement("canvas"); c.width = 1080; c.height = 1350; const x = c.getContext("2d")!;
+      const cs = getComputedStyle(document.body), b1 = cs.getPropertyValue("--board").trim() || "#2e4a3c", b2 = cs.getPropertyValue("--board-2").trim() || "#1f3529";
+      const gr = x.createLinearGradient(0, 0, 0, 1350); gr.addColorStop(0, b1); gr.addColorStop(1, b2); x.fillStyle = gr; x.fillRect(0, 0, 1080, 1350);
+      const d = today(), n = papers[d] || 0, m = log[d] || 0, st = streakDays(), gd = m >= 120 ? "A+" : m >= 75 ? "A" : m >= 45 ? "B" : m >= 20 ? "C" : m ? "D" : "–";
+      x.textAlign = "center"; x.fillStyle = "#eef3e8"; x.font = "700 70px Kalam"; x.fillText("Aaj ka Report Card", 540, 122);
+      x.globalAlpha = .8; x.font = "500 34px 'Baloo 2'"; x.fillText(new Date().toLocaleDateString("hi-IN", { day: "numeric", month: "long", year: "numeric" }), 540, 176); x.globalAlpha = 1;
+      x.save(); x.translate(540, 740); x.rotate(-.02);
+      x.fillStyle = "#0005"; x.fillRect(-405, -465, 840, 960); x.fillStyle = "#fbfaf3"; x.fillRect(-420, -480, 840, 960);
+      x.strokeStyle = "#bcd6ee"; x.lineWidth = 2; for (let yy = -420; yy < 480; yy += 48) { x.beginPath(); x.moveTo(-420, yy); x.lineTo(420, yy); x.stroke(); }
+      x.strokeStyle = "#e2574c"; x.lineWidth = 3; x.beginPath(); x.moveTo(-340, -480); x.lineTo(-340, 480); x.stroke();
+      x.font = "170px serif"; x.fillText(ch().e, 30, -250);
+      x.fillStyle = "#24448f"; x.font = "700 52px Kalam"; x.fillText(`Invigilator: ${nm()}`, 30, -150);
+      ([[n, "aaj ke paper"], [m, "minute padhai"], [st, "din ki streak"], [gd, "grade"]] as any[]).forEach(([v, l], i) => {
+        const cx = i % 2 ? 220 : -160, cy = i < 2 ? -40 : 170;
+        x.fillStyle = "#fff"; x.strokeStyle = "#3b2a1a"; x.lineWidth = 4; x.beginPath();
+        (x as any).roundRect ? (x as any).roundRect(cx - 165, cy - 85, 330, 175, 24) : x.rect(cx - 165, cy - 85, 330, 175); x.fill(); x.stroke();
+        x.fillStyle = "#24448f"; x.font = "800 84px 'Baloo 2'"; x.fillText(String(v), cx, cy + 18);
+        x.fillStyle = "#2b2420"; x.font = "500 30px 'Baloo 2'"; x.fillText(l, cx, cy + 62);
+      });
+      const subs = [...new Set((hist[d] || []).map((h: any) => h.s))].slice(0, 3).join(", ");
+      x.fillStyle = "#2b2420"; x.font = "700 38px Kalam"; x.fillText(subs ? `📖 ${subs}` : "📖 Kal phir milenge!", 30, 335);
+      const md = MEDALS.filter(([id]) => medals.includes(id)).map(([, e]) => e).join(" ");
+      x.font = "58px serif"; x.fillText(md || "🎖️", 30, 425);
+      if (n) { x.save(); x.translate(285, -300); x.rotate(-.3); x.strokeStyle = x.fillStyle = "#e2574c"; x.lineWidth = 8; x.strokeRect(-125, -58, 250, 104); x.font = "800 74px 'Baloo 2'"; x.fillText("PASS", 0, 22); x.restore(); }
+      x.restore();
+      x.fillStyle = "#eef3e8"; x.font = "500 32px 'Baloo 2'"; x.fillText(`${location.host || "Billu Sir"} · Exam Hall Pomodoro`, 540, 1305);
+      const blob: Blob | null = await new Promise((res) => c.toBlob(res, "image/png")); if (!blob) return;
+      const file = new File([blob], "billu-report.png", { type: "image/png" });
+      if ((navigator as any).canShare?.({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: "Meri padhai ka report", text: `Aaj ${n} paper, ${m} min padhai! 📚` }); return; }
+        catch (e: any) { if (e?.name === "AbortError") return; }
+      }
+      const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "billu-report.png";
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+      toast("📥 Report card ki image download ho gayi!");
+    }
+    $("bShare").addEventListener("click", () => { $("dRep").close(); shareCard(); });
+    $("winShare").addEventListener("click", shareCard);
+
     // ---------- completion popup + fireworks ----------
     let winNext = "short", fwRun = 0, winAuto: any;
     function showWin(focus: boolean, next: string, goalHit: boolean) {
+      document.querySelectorAll("dialog[open]").forEach((d: any) => d.close());
       winNext = next; const w = $("win"); w.hidden = false; requestAnimationFrame(() => w.classList.add("on"));
       $("winEmo").textContent = ch().e; $("winStats").hidden = !focus;
       if (focus) {
